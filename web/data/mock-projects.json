@@ -1,0 +1,805 @@
+{
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "My API Server",
+      "description": "RESTful API for e-commerce platform",
+      "createdAt": "2024-01-15",
+      "language": "TypeScript",
+      "repository": "github.com/alex/api-server",
+      "isTeamCollaborated": true,
+      "dashboard": {
+        "user": {
+          "name": "Alex Chen",
+          "email": "alex@example.com",
+          "image": "/diverse-profile-avatars.png"
+        },
+        "projectMetrics": {
+          "performanceImprovements": 47,
+          "functionsRefactored": 156
+        },
+        "projectProgress": {
+          "goal": "Complete API refactoring and optimization",
+          "completionPercentage": 68,
+          "estimatedCompletion": "2 weeks",
+          "milestones": [
+            {
+              "name": "Database optimization",
+              "completed": true
+            },
+            {
+              "name": "API endpoint improvements",
+              "completed": true
+            },
+            {
+              "name": "Authentication refactor",
+              "completed": false
+            },
+            {
+              "name": "Performance benchmarking",
+              "completed": false
+            }
+          ]
+        },
+        "todos": [
+          {
+            "id": "1",
+            "title": "Optimize database queries",
+            "description": "Review and optimize slow queries in user service",
+            "completed": true,
+            "priority": "high",
+            "source": "beacon"
+          },
+          {
+            "id": "2",
+            "title": "Add error handling to API",
+            "description": "Implement proper error handling for edge cases",
+            "completed": false,
+            "priority": "high",
+            "source": "user"
+          },
+          {
+            "id": "3",
+            "title": "Update authentication flow",
+            "description": "Refactor OAuth implementation",
+            "completed": false,
+            "priority": "medium",
+            "source": "beacon"
+          },
+          {
+            "id": "4",
+            "title": "Add unit tests",
+            "description": "Test coverage for auth module",
+            "completed": false,
+            "priority": "medium",
+            "source": "user"
+          }
+        ],
+        "beaconChat": {
+          "initialMessage": "Hi! I'm Beacon, your AI coding buddy. I've analyzed your project and found some optimization opportunities. Ask me anything!",
+          "suggestions": ["/open - Open files from your project", "/analyze - Analyze code performance"]
+        }
+      },
+      "benchmark": {
+        "performanceComparison": {
+          "totalBeforeTime": 1115,
+          "totalAfterTime": 589,
+          "improvementPercent": 47,
+          "filesRefactored": 6
+        },
+        "timeComplexityBreakdown": [
+          {
+            "category": "Database",
+            "before": "O(n²)",
+            "after": "O(1)",
+            "files": 2
+          },
+          {
+            "category": "Caching",
+            "before": "O(n)",
+            "after": "O(1)",
+            "files": 1
+          },
+          {
+            "category": "API Routes",
+            "before": "O(n)",
+            "after": "O(1)",
+            "files": 1
+          },
+          {
+            "category": "Logic",
+            "before": "O(n)",
+            "after": "O(n)",
+            "files": 2
+          }
+        ],
+        "refactors": [
+          {
+            "id": "1",
+            "filename": "user-service.ts",
+            "module": "Database",
+            "beforeTime": 245,
+            "afterTime": 145,
+            "improvement": 40.8,
+            "timestamp": "2 hours ago",
+            "codeSnippet": {
+              "before": "async function getUsers() {\n  const users = [];\n  const ids = await db.query('SELECT id FROM users');\n  for (const id of ids) {\n    const user = await db.query('SELECT * FROM users WHERE id = ?', [id.id]);\n    users.push(user);\n  }\n  return users;\n}",
+              "after": "async function getUsers() {\n  return await db.query('SELECT * FROM users');\n}"
+            },
+            "summary": "Removed N+1 query pattern. Originally fetched all IDs then queried each individually. Now uses single batch query."
+          },
+          {
+            "id": "2",
+            "filename": "cache-handler.ts",
+            "module": "Caching",
+            "beforeTime": 185,
+            "afterTime": 92,
+            "improvement": 50.3,
+            "timestamp": "4 hours ago",
+            "codeSnippet": {
+              "before": "function getCachedValue(key) {\n  for (let i = 0; i < cache.length; i++) {\n    if (cache[i].key === key) {\n      return cache[i].value;\n    }\n  }\n  return null;\n}",
+              "after": "function getCachedValue(key) {\n  return cache.get(key) || null;\n}"
+            },
+            "summary": "Replaced linear search through array with Map.get(). Improved lookup from O(n) to O(1) constant time."
+          }
+        ]
+      },
+      "skills": {
+        "summary": {
+          "overallScore": 87,
+          "experienceLevel": "Advanced",
+          "languages": 5,
+          "frameworks": 12,
+          "growthYoY": 28
+        },
+        "allSkills": [
+          {
+            "name": "TypeScript",
+            "category": "language",
+            "score": 95,
+            "experience": 45230,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "Python",
+            "category": "language",
+            "score": 76,
+            "experience": 8930,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "JavaScript",
+            "category": "language",
+            "score": 93,
+            "experience": 38200,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "Java",
+            "category": "language",
+            "score": 82,
+            "experience": 12500,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "React",
+            "category": "framework",
+            "score": 92,
+            "experience": 18950,
+            "categoryLabel": "Frameworks & Libraries"
+          },
+          {
+            "name": "Node.js",
+            "category": "framework",
+            "score": 88,
+            "experience": 14220,
+            "categoryLabel": "Frameworks & Libraries"
+          },
+          {
+            "name": "Express.js",
+            "category": "framework",
+            "score": 87,
+            "experience": 11800,
+            "categoryLabel": "Frameworks & Libraries"
+          },
+          {
+            "name": "Next.js",
+            "category": "framework",
+            "score": 91,
+            "experience": 16500,
+            "categoryLabel": "Frameworks & Libraries"
+          },
+          {
+            "name": "TailwindCSS",
+            "category": "framework",
+            "score": 90,
+            "experience": 22100,
+            "categoryLabel": "Frameworks & Libraries"
+          },
+          {
+            "name": "Git",
+            "category": "tool",
+            "score": 89,
+            "experience": 32400,
+            "categoryLabel": "Tools & Technologies"
+          },
+          {
+            "name": "Docker",
+            "category": "tool",
+            "score": 78,
+            "experience": 9200,
+            "categoryLabel": "Tools & Technologies"
+          },
+          {
+            "name": "SQL",
+            "category": "tool",
+            "score": 85,
+            "experience": 15600,
+            "categoryLabel": "Tools & Technologies"
+          },
+          {
+            "name": "AWS",
+            "category": "tool",
+            "score": 80,
+            "experience": 11450,
+            "categoryLabel": "Tools & Technologies"
+          },
+          {
+            "name": "Postman",
+            "category": "tool",
+            "score": 86,
+            "experience": 13200,
+            "categoryLabel": "Tools & Technologies"
+          },
+          {
+            "name": "CI/CD",
+            "category": "tool",
+            "score": 82,
+            "experience": 10800,
+            "categoryLabel": "Tools & Technologies"
+          }
+        ],
+        "beaconAnalysis": {
+          "strengths": [
+            "Modular React architecture with clean component patterns",
+            "Consistent code readability and documentation practices",
+            "Strong grasp of async programming and concurrency",
+            "Excellent problem-solving approach in refactoring",
+            "Proficient in full-stack development workflows"
+          ],
+          "areasForGrowth": [
+            "Algorithm optimization and data structure mastery",
+            "Backend schema design and database normalization",
+            "Microservices architecture patterns",
+            "Advanced DevOps and CI/CD pipeline configuration",
+            "Performance profiling and benchmarking techniques"
+          ],
+          "lastUpdated": "3 days ago"
+        },
+        "timeline": [
+          { "month": "Jan", "score": 72, "projects": 2 },
+          { "month": "Feb", "score": 74, "projects": 2 },
+          { "month": "Mar", "score": 76, "projects": 3 },
+          { "month": "Apr", "score": 78, "projects": 3 },
+          { "month": "May", "score": 81, "projects": 4 },
+          { "month": "Jun", "score": 83, "projects": 4 },
+          { "month": "Jul", "score": 84, "projects": 5 },
+          { "month": "Aug", "score": 85, "projects": 5 },
+          { "month": "Sep", "score": 87, "projects": 5 }
+        ]
+      },
+      "architecture": {
+        "layers": [
+          { "key": "client", "label": "Client Layer", "color": "#f0f0f0", "border": "#999" },
+          { "key": "api", "label": "API Layer", "color": "#e8f4f8", "border": "#0066cc" },
+          { "key": "processing", "label": "Processing", "color": "#fff3e0", "border": "#ff9800" },
+          { "key": "data", "label": "Data Layer", "color": "#f3e5f5", "border": "#9c27b0" },
+          { "key": "ai", "label": "AI Service", "color": "#e8f5e9", "border": "#4caf50" }
+        ],
+        "components": {
+          "Client Layer": {
+            "name": "Client Layer",
+            "description": "React-based user interface handling dashboard, benchmarks, skill mapping, and architecture visualization.",
+            "type": "Frontend",
+            "technologies": ["React", "Next.js", "Tailwind CSS", "Recharts"],
+            "responsibilities": [
+              "User authentication flow",
+              "Dashboard data visualization",
+              "Real-time chat interface",
+              "Performance analytics display",
+              "Skill profile visualization"
+            ],
+            "connectedComponents": ["API Layer"]
+          },
+          "API Layer": {
+            "name": "API Layer",
+            "description": "RESTful API endpoints handling authentication and data routing between client and processing layers.",
+            "type": "Backend",
+            "technologies": ["Node.js", "Express", "GitHub OAuth", "JWT"],
+            "responsibilities": [
+              "GitHub OAuth integration",
+              "Route API requests",
+              "User session management",
+              "Request validation",
+              "Error handling"
+            ],
+            "connectedComponents": ["Client Layer", "Processing Layer"]
+          },
+          "Processing Layer": {
+            "name": "Processing Layer",
+            "description": "Core business logic for code analysis, benchmarking, and AI-powered refactor suggestions.",
+            "type": "Backend",
+            "technologies": ["Node.js", "TypeScript", "Worker Threads"],
+            "responsibilities": [
+              "Real-time code analysis",
+              "Performance benchmarking",
+              "Refactor suggestions",
+              "Quality metrics calculation",
+              "Skill pattern detection"
+            ],
+            "connectedComponents": ["API Layer", "Data Layer", "AI Service"]
+          },
+          "Data Layer": {
+            "name": "Data Layer",
+            "description": "Persistence layer with PostgreSQL for structured data, Redis for caching, and file storage for project code.",
+            "type": "Database",
+            "technologies": ["PostgreSQL", "Redis", "Object Storage"],
+            "responsibilities": [
+              "Store user profiles",
+              "Cache benchmark results",
+              "Persist refactor history",
+              "Store project metadata",
+              "Archive code versions"
+            ],
+            "connectedComponents": ["Processing Layer"]
+          },
+          "AI Service": {
+            "name": "AI Service",
+            "description": "AI-powered analysis using LLMs for code analysis and embeddings for intelligent code search and recommendations.",
+            "type": "AI",
+            "technologies": ["OpenAI API", "Embeddings", "Vector DB"],
+            "responsibilities": [
+              "Generate refactor suggestions",
+              "Analyze code patterns",
+              "Create code embeddings",
+              "Find similar code",
+              "Performance prediction"
+            ],
+            "connectedComponents": ["Processing Layer"]
+          }
+        }
+      },
+      "team": {
+        "activity": {
+          "teamMembers": 5,
+          "commitsThisWeek": 34,
+          "activeDays": 6,
+          "lastActivitySummary": "Sarah merged the authentication system upgrade and pushed 3 new API endpoints",
+          "lastActivityTime": "2 hours ago"
+        },
+        "contributors": [
+          {
+            "name": "Alex Chen",
+            "role": "Lead Developer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 127
+          },
+          {
+            "name": "Sarah Johnson",
+            "role": "Backend Engineer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 98
+          },
+          {
+            "name": "Mike Rodriguez",
+            "role": "Frontend Engineer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 76
+          },
+          {
+            "name": "Emily Davis",
+            "role": "QA Engineer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 42
+          },
+          {
+            "name": "James Wilson",
+            "role": "DevOps Engineer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 53
+          }
+        ],
+        "updates": [
+          {
+            "type": "feature",
+            "title": "Authentication System Upgrade",
+            "description": "Implemented OAuth 2.0 with multi-factor authentication support",
+            "author": "Sarah Johnson",
+            "timestamp": "2 hours ago"
+          },
+          {
+            "type": "bugfix",
+            "title": "Fixed Connection Pool Leak",
+            "description": "Resolved memory leak in database connection pool management",
+            "author": "James Wilson",
+            "timestamp": "4 hours ago"
+          },
+          {
+            "type": "merge",
+            "title": "Merged API Optimization PR",
+            "description": "Merged branch with 40% performance improvements to query handling",
+            "author": "Alex Chen",
+            "timestamp": "6 hours ago"
+          },
+          {
+            "type": "feature",
+            "title": "Added Caching Layer",
+            "description": "Implemented Redis caching for frequently accessed endpoints",
+            "author": "Mike Rodriguez",
+            "timestamp": "1 day ago"
+          },
+          {
+            "type": "bugfix",
+            "title": "Fixed CORS Issues",
+            "description": "Resolved cross-origin request blocking in production environment",
+            "author": "Emily Davis",
+            "timestamp": "1 day ago"
+          }
+        ]
+      }
+    },
+    {
+      "id": "project-2",
+      "name": "Web Dashboard",
+      "description": "Admin dashboard for data visualization",
+      "createdAt": "2024-02-20",
+      "language": "TypeScript",
+      "repository": "github.com/alex/web-dashboard",
+      "isTeamCollaborated": false,
+      "dashboard": {
+        "user": {
+          "name": "Alex Chen",
+          "email": "alex@example.com",
+          "image": "/diverse-profile-avatars.png"
+        },
+        "projectMetrics": {
+          "performanceImprovements": 32,
+          "functionsRefactored": 89
+        },
+        "projectProgress": {
+          "goal": "Improve dashboard responsiveness and add real-time updates",
+          "completionPercentage": 55,
+          "estimatedCompletion": "3 weeks",
+          "milestones": [
+            { "name": "Implement real-time data sync", "completed": true },
+            { "name": "Optimize rendering performance", "completed": true },
+            { "name": "Add user preferences system", "completed": false },
+            { "name": "Deploy to production", "completed": false }
+          ]
+        },
+        "todos": [
+          {
+            "id": "1",
+            "title": "Fix memory leaks in WebSocket handler",
+            "description": "Investigate and resolve memory accumulation",
+            "completed": true,
+            "priority": "high",
+            "source": "beacon"
+          },
+          {
+            "id": "2",
+            "title": "Implement dark mode toggle",
+            "description": "Add theme switcher to settings",
+            "completed": false,
+            "priority": "medium",
+            "source": "user"
+          },
+          {
+            "id": "3",
+            "title": "Create data export feature",
+            "description": "Export dashboard data to CSV/PDF",
+            "completed": false,
+            "priority": "medium",
+            "source": "user"
+          }
+        ],
+        "beaconChat": {
+          "initialMessage": "I've scanned your dashboard codebase. The rendering pipeline has some optimization opportunities. Let me know what you'd like to improve!",
+          "suggestions": ["/open - Open files from your project", "/analyze - Analyze code performance"]
+        }
+      },
+      "benchmark": {
+        "performanceComparison": {
+          "totalBeforeTime": 856,
+          "totalAfterTime": 582,
+          "improvementPercent": 32,
+          "filesRefactored": 4
+        },
+        "timeComplexityBreakdown": [
+          { "category": "Rendering", "before": "O(n²)", "after": "O(n log n)", "files": 2 },
+          { "category": "Data Processing", "before": "O(n)", "after": "O(1)", "files": 1 },
+          { "category": "State Management", "before": "O(n)", "after": "O(1)", "files": 1 }
+        ],
+        "refactors": [
+          {
+            "id": "1",
+            "filename": "chart-renderer.tsx",
+            "module": "Rendering",
+            "beforeTime": 342,
+            "afterTime": 198,
+            "improvement": 42.1,
+            "timestamp": "1 hour ago",
+            "codeSnippet": {
+              "before": "function renderChart(data) {\n  return data.map(item => {\n    return data.map(other => {\n      return calculate(item, other);\n    });\n  });\n}",
+              "after": "function renderChart(data) {\n  return calculateMemoized(data);\n}"
+            },
+            "summary": "Replaced nested loops with memoized calculation. Reduced quadratic to linear time complexity."
+          }
+        ]
+      },
+      "skills": {
+        "summary": {
+          "overallScore": 82,
+          "experienceLevel": "Advanced",
+          "languages": 4,
+          "frameworks": 9,
+          "growthYoY": 15
+        },
+        "allSkills": [
+          {
+            "name": "TypeScript",
+            "category": "language",
+            "score": 91,
+            "experience": 35000,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "JavaScript",
+            "category": "language",
+            "score": 89,
+            "experience": 32000,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "React",
+            "category": "framework",
+            "score": 94,
+            "experience": 28000,
+            "categoryLabel": "Frameworks & Libraries"
+          },
+          {
+            "name": "Redux",
+            "category": "framework",
+            "score": 85,
+            "experience": 12000,
+            "categoryLabel": "Frameworks & Libraries"
+          }
+        ],
+        "beaconAnalysis": {
+          "strengths": [
+            "Expert React component design and composition",
+            "Strong understanding of performance optimization",
+            "Excellent state management patterns"
+          ],
+          "areasForGrowth": [
+            "Advanced TypeScript patterns",
+            "Testing and quality assurance",
+            "Backend integration patterns"
+          ],
+          "lastUpdated": "2 days ago"
+        },
+        "timeline": [
+          { "month": "Jan", "score": 68, "projects": 1 },
+          { "month": "Feb", "score": 72, "projects": 2 },
+          { "month": "Mar", "score": 75, "projects": 2 },
+          { "month": "Apr", "score": 78, "projects": 2 },
+          { "month": "May", "score": 80, "projects": 3 },
+          { "month": "Jun", "score": 82, "projects": 3 }
+        ]
+      },
+      "architecture": {
+        "layers": [
+          { "key": "client", "label": "Client Layer", "color": "#f0f0f0", "border": "#999" },
+          { "key": "api", "label": "API Layer", "color": "#e8f4f8", "border": "#0066cc" },
+          { "key": "processing", "label": "Processing", "color": "#fff3e0", "border": "#ff9800" },
+          { "key": "data", "label": "Data Layer", "color": "#f3e5f5", "border": "#9c27b0" }
+        ],
+        "components": {
+          "Client Layer": {
+            "name": "Client Layer",
+            "description": "React-based dashboard interface",
+            "type": "Frontend",
+            "technologies": ["React", "Next.js", "Recharts"],
+            "responsibilities": ["Data visualization", "User interactions", "Real-time updates"],
+            "connectedComponents": ["API Layer"]
+          },
+          "API Layer": {
+            "name": "API Layer",
+            "description": "RESTful API with WebSocket support",
+            "type": "Backend",
+            "technologies": ["Node.js", "Express", "WebSocket"],
+            "responsibilities": ["Real-time data streaming", "API endpoints", "Authentication"],
+            "connectedComponents": ["Client Layer", "Data Layer"]
+          },
+          "Data Layer": {
+            "name": "Data Layer",
+            "description": "Time-series data storage",
+            "type": "Database",
+            "technologies": ["PostgreSQL", "InfluxDB", "Redis"],
+            "responsibilities": ["Data persistence", "Caching", "Metrics storage"],
+            "connectedComponents": ["API Layer"]
+          }
+        }
+      }
+    },
+    {
+      "id": "project-3",
+      "name": "Mobile App Backend",
+      "description": "API backend for mobile application",
+      "createdAt": "2024-03-10",
+      "language": "Python",
+      "repository": "github.com/alex/mobile-backend",
+      "isTeamCollaborated": true,
+      "dashboard": {
+        "user": {
+          "name": "Alex Chen",
+          "email": "alex@example.com",
+          "image": "/diverse-profile-avatars.png"
+        },
+        "projectMetrics": {
+          "performanceImprovements": 61,
+          "functionsRefactored": 203
+        },
+        "projectProgress": {
+          "goal": "Scale backend to handle 100k concurrent users",
+          "completionPercentage": 72,
+          "estimatedCompletion": "10 days",
+          "milestones": [
+            { "name": "Implement connection pooling", "completed": true },
+            { "name": "Add caching layer", "completed": true },
+            { "name": "Horizontal scaling setup", "completed": true },
+            { "name": "Load testing", "completed": false }
+          ]
+        },
+        "todos": [
+          {
+            "id": "1",
+            "title": "Deploy to production cluster",
+            "description": "Setup Kubernetes deployment",
+            "completed": false,
+            "priority": "high",
+            "source": "user"
+          },
+          {
+            "id": "2",
+            "title": "Monitor error rates",
+            "description": "Setup logging and alerting",
+            "completed": false,
+            "priority": "high",
+            "source": "beacon"
+          }
+        ],
+        "beaconChat": {
+          "initialMessage": "Your mobile backend shows excellent scalability patterns. I found some query optimization opportunities that could reduce latency by 40%.",
+          "suggestions": ["/open - Open files from your project", "/analyze - Analyze code performance"]
+        }
+      },
+      "benchmark": {
+        "performanceComparison": {
+          "totalBeforeTime": 2145,
+          "totalAfterTime": 832,
+          "improvementPercent": 61,
+          "filesRefactored": 8
+        },
+        "timeComplexityBreakdown": [
+          { "category": "Query Optimization", "before": "O(n²)", "after": "O(log n)", "files": 3 },
+          { "category": "Connection Management", "before": "O(n)", "after": "O(1)", "files": 2 },
+          { "category": "Cache Strategy", "before": "O(n)", "after": "O(1)", "files": 3 }
+        ],
+        "refactors": []
+      },
+      "skills": {
+        "summary": {
+          "overallScore": 91,
+          "experienceLevel": "Expert",
+          "languages": 6,
+          "frameworks": 14,
+          "growthYoY": 35
+        },
+        "allSkills": [
+          {
+            "name": "Python",
+            "category": "language",
+            "score": 94,
+            "experience": 52000,
+            "categoryLabel": "Programming Languages"
+          },
+          {
+            "name": "JavaScript",
+            "category": "language",
+            "score": 92,
+            "experience": 40000,
+            "categoryLabel": "Programming Languages"
+          }
+        ],
+        "beaconAnalysis": {
+          "strengths": [
+            "Expert-level backend architecture and design",
+            "Advanced optimization and scalability patterns",
+            "Deep understanding of distributed systems"
+          ],
+          "areasForGrowth": [
+            "Frontend frameworks deeper knowledge",
+            "DevOps and infrastructure automation",
+            "Machine learning integration"
+          ],
+          "lastUpdated": "1 day ago"
+        },
+        "timeline": []
+      },
+      "architecture": {
+        "layers": [],
+        "components": {}
+      },
+      "team": {
+        "activity": {
+          "teamMembers": 3,
+          "commitsThisWeek": 28,
+          "activeDays": 5,
+          "lastActivitySummary": "Marcus deployed scalability improvements to production",
+          "lastActivityTime": "3 hours ago"
+        },
+        "contributors": [
+          {
+            "name": "Alex Chen",
+            "role": "Backend Architect",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 156
+          },
+          {
+            "name": "Marcus Brown",
+            "role": "Senior Backend Engineer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 112
+          },
+          {
+            "name": "Lisa Chen",
+            "role": "DevOps Engineer",
+            "avatar": "/diverse-profile-avatars.png",
+            "commits": 87
+          }
+        ],
+        "updates": [
+          {
+            "type": "feature",
+            "title": "Scalability Improvements",
+            "description": "Implemented horizontal scaling with load balancing for 100k concurrent users",
+            "author": "Marcus Brown",
+            "timestamp": "3 hours ago"
+          },
+          {
+            "type": "feature",
+            "title": "Connection Pooling",
+            "description": "Added database connection pooling to reduce overhead",
+            "author": "Alex Chen",
+            "timestamp": "1 day ago"
+          },
+          {
+            "type": "merge",
+            "title": "Kubernetes Deployment Setup",
+            "description": "Merged containerization and orchestration configuration",
+            "author": "Lisa Chen",
+            "timestamp": "2 days ago"
+          },
+          {
+            "type": "bugfix",
+            "title": "Fixed Memory Leaks",
+            "description": "Resolved memory accumulation in request handlers",
+            "author": "Marcus Brown",
+            "timestamp": "3 days ago"
+          }
+        ]
+      }
+    }
+  ]
+}

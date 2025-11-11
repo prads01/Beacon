@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nul)",
+      "Bash(curl:*)",
+      "Bash(findstr:*)",
+      "Bash(dir c:Beaconbackendapproutersquick_demo.py)",
+      "Bash(python:*)",
+      "Bash(npm install)",
+      "Bash(npm run compile:*)",
+      "Bash(tasklist:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(timeout /t 5 /nobreak)",
+      "Bash(xargs:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

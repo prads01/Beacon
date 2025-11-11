@@ -1,0 +1,22 @@
+{
+  "name": "flowstate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VSCode extension with Python backend and React dashboard for AI-powered code refactoring and benchmarking",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:web\"",
+    "dev:backend": "cd backend && python main.py",
+    "dev:web": "cd web && npm run dev",
+    "dev:extension": "cd extension && npm run watch",
+    "install:all": "cd extension && npm install && cd ../web && npm install && cd ../backend && pip install -r requirements.txt",
+    "build:extension": "cd extension && npm run compile && vsce package",
+    "build:web": "cd web && npm run build",
+    "test:all": "npm run test:backend && npm run test:web && npm run test:extension",
+    "test:backend": "cd backend && pytest",
+    "test:web": "cd web && npm test",
+    "test:extension": "cd extension && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

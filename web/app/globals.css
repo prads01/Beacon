@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to specific light mode palette: creme base #FAF7F2, warm grey text #1F2937, muted gold #DE6E34 */
+  --background: #faf7f2;
+  --foreground: #1f2937;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --primary: #1f2937;
+  --primary-foreground: #ffffff;
+  --secondary: #f9fafb;
+  --secondary-foreground: #1f2937;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --accent: #de6e34;
+  --accent-foreground: #1f2937;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #f3f4f6;
+  --input: #f9fafb;
+  --ring: #de6e34;
+  --chart-1: #de6e34;
+  --chart-2: #f57c3a;
+  --chart-3: #e5623b;
+  --chart-4: #d65830;
+  --chart-5: #c44d26;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1f2937;
+  --sidebar-primary: #1f2937;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #de6e34;
+  --sidebar-accent-foreground: #1f2937;
+  --sidebar-border: #f3f4f6;
+  --sidebar-ring: #de6e34;
+}
+
+.dark {
+  /* Updated dark mode with grey tones and light mode accent color for consistency */
+  --background: #1f1f1f;
+  --foreground: #f5f5f5;
+  --card: #2a2a2a;
+  --card-foreground: #f5f5f5;
+  --popover: #2a2a2a;
+  --popover-foreground: #f5f5f5;
+  --primary: #f5f5f5;
+  --primary-foreground: #1f1f1f;
+  --secondary: #333333;
+  --secondary-foreground: #f5f5f5;
+  --muted: #3f3f3f;
+  --muted-foreground: #ababab;
+  --accent: #de6e34;
+  --accent-foreground: #1f1f1f;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #3f3f3f;
+  --input: #2a2a2a;
+  --ring: #de6e34;
+  --chart-1: #de6e34;
+  --chart-2: #f57c3a;
+  --chart-3: #e5623b;
+  --chart-4: #d65830;
+  --chart-5: #c44d26;
+  --sidebar: #262626;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #f5f5f5;
+  --sidebar-primary-foreground: #1f1f1f;
+  --sidebar-accent: #de6e34;
+  --sidebar-accent-foreground: #1f1f1f;
+  --sidebar-border: #3f3f3f;
+  --sidebar-ring: #de6e34;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Updated beacon glow animation with warm gold */
+  @keyframes beacon-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(222, 110, 52, 0.1);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(222, 110, 52, 0.2);
+    }
+  }
+
+  /* Add fadeIn animation for tooltip appearance */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .beacon-glow {
+    animation: beacon-glow 3s ease-in-out infinite;
+  }
+
+  /* Add fadeIn utility animation class */
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@layer components {
+  /* Add scroll-triggered fade-in and slide-up animations */
+  @keyframes scroll-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scroll-fade-in-stagger {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes progress-bar-fill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: var(--progress-width);
+    }
+  }
+
+  .animate-scroll-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: scroll-fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-scroll-fade-in-delay-1 {
+    animation-delay: 100ms;
+  }
+
+  .animate-scroll-fade-in-delay-2 {
+    animation-delay: 200ms;
+  }
+
+  .animate-scroll-fade-in-delay-3 {
+    animation-delay: 300ms;
+  }
+
+  .scroll-animation-visible .animate-scroll-fade-in {
+    animation: scroll-fade-in 0.6s ease-out forwards;
+  }
+}

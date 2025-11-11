@@ -1,0 +1,242 @@
+{
+  "name": "beacon-code-assistant",
+  "displayName": "Beacon Code Assistant",
+  "description": "AI-powered code analysis, refactoring, and benchmarking assistant that helps you write better code",
+  "version": "1.0.0",
+  "publisher": "beacon",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Linters",
+    "Formatters"
+  ],
+  "keywords": [
+    "ai",
+    "refactoring",
+    "code-analysis",
+    "benchmarking",
+    "productivity"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "beacon.analyzeCode",
+        "title": "Beacon: Analyze Current Code",
+        "icon": "$(search)"
+      },
+      {
+        "command": "beacon.refactorCode",
+        "title": "Beacon: Refactor Current Code",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "beacon.toggleAutoRefactor",
+        "title": "Beacon: Toggle Auto Refactor",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "beacon.runAutoScanNow",
+        "title": "Beacon: Run Auto Scan Now",
+        "icon": "$(run)"
+      },
+      {
+        "command": "beacon.benchmarkCode",
+        "title": "Beacon: Benchmark Current Code",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "beacon.showDashboard",
+        "title": "Beacon: Open Dashboard",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "beacon.showHistory",
+        "title": "Beacon: Show Refactoring History",
+        "icon": "$(history)"
+      },
+      {
+        "command": "beacon.configure",
+        "title": "Beacon: Configure Settings",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "beacon.quickDemo",
+        "title": "Beacon: Quick Demo Refactor",
+        "icon": "$(zap)"
+      }
+    ],
+    "configuration": {
+      "title": "Beacon Code Assistant",
+      "properties": {
+        "beacon.apiEndpoint": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Backend API endpoint URL"
+        },
+        "beacon.refactoringGoal": {
+          "type": "string",
+          "enum": [
+            "performance",
+            "readability",
+            "maintainability",
+            "security",
+            "best_practices"
+          ],
+          "default": "readability",
+          "description": "Default refactoring goal"
+        },
+        "beacon.contextLines": {
+          "type": "number",
+          "default": 10,
+          "description": "Number of lines before and after cursor to include in context"
+        },
+        "beacon.showDiff": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show diff before applying refactoring"
+        },
+        "beacon.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications for analysis results"
+        },
+        "beacon.enableLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable detailed logging for debugging"
+        },
+        "beacon.maxContextSize": {
+          "type": "number",
+          "default": 5000,
+          "description": "Maximum number of characters to send as context"
+        },
+        "beacon.idleDetection.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable idle detection (used by auto refactor)"
+        },
+        "beacon.idleDetection.thresholdSeconds": {
+          "type": "number",
+          "default": 1.5,
+          "minimum": 0.5,
+          "description": "Seconds of inactivity before idle-triggered scan"
+        },
+        "beacon.autoAnalyze": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow background analysis to run automatically"
+        },
+        "beacon.autoRefactor.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable automatic refactor checks (Python only)"
+        },
+        "beacon.autoRefactor.trigger": {
+          "type": "string",
+          "enum": [
+            "onSave",
+            "idle",
+            "both"
+          ],
+          "default": "both",
+          "description": "When to trigger auto refactor checks"
+        },
+        "beacon.autoRefactor.mode": {
+          "type": "string",
+          "enum": [
+            "suggest",
+            "autoApplyIfBetter"
+          ],
+          "default": "autoApplyIfBetter",
+          "description": "Auto-apply only if refactor improves complexity"
+        },
+        "beacon.autoRefactor.complexityThreshold": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "description": "Minimum cyclomatic complexity to consider refactoring"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "beacon.quickDemo",
+          "group": "beacon@1",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "beacon.analyzeCode",
+          "group": "beacon@2",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "beacon.refactorCode",
+          "group": "beacon@3",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "beacon.benchmarkCode",
+          "group": "beacon@4",
+          "when": "editorTextFocus"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "beacon.analyzeCode",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "beacon.refactorCode",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "beacon.benchmarkCode",
+          "when": "editorIsOpen"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "deploy": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.2",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^5.53.0",
+    "@typescript-eslint/parser": "^5.53.0",
+    "@vscode/test-electron": "^2.2.3",
+    "eslint": "^8.34.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^4.9.5",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "diff": "^5.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/beacon"
+  },
+  "license": "MIT"
+}

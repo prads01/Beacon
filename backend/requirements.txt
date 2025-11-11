@@ -1,0 +1,49 @@
+# FastAPI and Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# CORS and Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# Anthropic Claude API
+anthropic==0.18.1
+
+# Vector Database for RAG
+chromadb==0.4.22
+sentence-transformers==2.3.1
+
+# Code Analysis
+# ast-grep-py==0.15.0
+radon==6.0.1
+pylint==3.0.3
+
+# Testing and Performance
+pytest==8.0.0
+pytest-asyncio==0.23.3
+memory-profiler==0.61.0
+
+# Utilities
+pydantic==2.5.3
+pydantic-settings==2.1.0
+aiofiles==23.2.1
+httpx==0.26.0
+
+# Firebase
+firebase-admin==6.4.0
+
+# Database (Firestore is the only DB now)
+# TODO: Remove any leftover SQL tooling from CI/scripts if present
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+PyJWT==2.8.0
+authlib==1.3.0
+
+# WebSockets for real-time features
+websockets==12.0

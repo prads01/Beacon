@@ -1,0 +1,371 @@
+/**
+ * Beacon Code Assistant - VSCode Extension Entry Point
+ *
+ * This extension provides AI-powered code refactoring using the Beacon backend.
+ * Features:
+ * - Code analysis with complexity metrics
+ * - AI-powered refactoring with Claude
+ * - Performance benchmarking
+ * - Refactoring history
+ */
+
+import * as vscode from 'vscode';
+import { BeaconApiClient } from './services/apiClient';
+import { CodeExtractor } from './services/codeExtractor';
+import { DiffViewer} from './services/diffViewer';
+import { StatusBarManager } from './services/statusBarManager';
+import { HistoryViewer } from './services/historyViewer';
+
+let apiClient: BeaconApiClient;
+let codeExtractor: CodeExtractor;
+let diffViewer: DiffViewer;
+let statusBar: StatusBarManager;
+let historyViewer: HistoryViewer;
+let outputChannel: vscode.OutputChannel;
+
+/**
+ * Extension activation
+ */
+export function activate(context: vscode.ExtensionContext) {
+    console.log('Beacon Code Assistant is now active');
+
+    // Create output channel for logging
+    outputChannel = vscode.window.createOutputChannel('Beacon');
+    outputChannel.appendLine('Beacon Code Assistant activated');
+
+    // Initialize services
+    const config = vscode.workspace.getConfiguration('beacon');
+    const apiEndpoint = config.get<string>('apiEndpoint') || 'http://localhost:8000';
+
+    apiClient = new BeaconApiClient(apiEndpoint, outputChannel);
+    codeExtractor = new CodeExtractor();
+    diffViewer = new DiffViewer(context);
+    statusBar = new StatusBarManager();
+    historyViewer = new HistoryViewer(apiClient);
+
+    // Register commands
+    registerCommands(context);
+
+    // Show status bar
+    statusBar.show('Beacon Ready');
+
+    outputChannel.appendLine(`Connected to backend: ${apiEndpoint}`);
+}
+
+/**
+ * Register all extension commands
+ */
+function registerCommands(context: vscode.ExtensionContext) {
+    // Analyze Code
+    context.subscriptions.push(
+        vscode.commands.registerCommand('beacon.analyzeCode', async () => {
+            await analyzeCode();
+        })
+    );
+
+    // Refactor Code
+    context.subscriptions.push(
+        vscode.commands.registerCommand('beacon.refactorCode', async () => {
+            await refactorCode();
+        })
+    );
+
+    // Benchmark Code
+    context.subscriptions.push(
+        vscode.commands.registerCommand('beacon.benchmarkCode', async () => {
+            await benchmarkCode();
+        })
+    );
+
+    // Show Dashboard
+    context.subscriptions.push(
+        vscode.commands.registerCommand('beacon.showDashboard', async () => {
+            await showDashboard();
+        })
+    );
+
+    // Show History
+    context.subscriptions.push(
+        vscode.commands.registerCommand('beacon.showHistory', async () => {
+            await historyViewer.showHistory();
+        })
+    );
+
+    // Configure Settings
+    context.subscriptions.push(
+        vscode.commands.registerCommand('beacon.configure', async () => {
+            await vscode.commands.executeCommand('workbench.action.openSettings', 'beacon');
+        })
+    );
+}
+
+/**
+ * Analyze current code
+ */
+async function analyzeCode() {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+        vscode.window.showErrorMessage('No active editor');
+        return;
+    }
+
+    try {
+        statusBar.show('Analyzing code...', true);
+
+        const { code, context } = codeExtractor.extractCode(editor);
+
+        outputChannel.appendLine(`Analyzing ${context.language} code...`);
+
+        const result = await apiClient.analyzeCode(code, context);
+
+        // Show results
+        const message = `
+Analysis Complete:
+- Complexity: ${result.complexity.cyclomatic_complexity}
+- Maintainability: ${result.complexity.maintainability_index.toFixed(1)}
+- Issues: ${result.issues.length}
+- Suggestions: ${result.suggestions.length}
+        `.trim();
+
+        const action = await vscode.window.showInformationMessage(
+            message,
+            'View Details',
+            'Refactor Now'
+        );
+
+        if (action === 'View Details') {
+            showAnalysisDetails(result);
+        } else if (action === 'Refactor Now') {
+            await refactorCode();
+        }
+
+        statusBar.show('Analysis complete');
+
+    } catch (error) {
+        const errorMsg = error instanceof Error ? error.message : 'Unknown error';
+        outputChannel.appendLine(`Error analyzing code: ${errorMsg}`);
+        vscode.window.showErrorMessage(`Analysis failed: ${errorMsg}`);
+        statusBar.show('Analysis failed');
+    }
+}
+
+/**
+ * Refactor current code
+ */
+async function refactorCode() {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+        vscode.window.showErrorMessage('No active editor');
+        return;
+    }
+
+    try {
+        // Get refactoring goal
+        const config = vscode.workspace.getConfiguration('beacon');
+        let goal = config.get<string>('refactoringGoal') || 'readability';
+
+        // Ask user to confirm or change goal
+        const selectedGoal = await vscode.window.showQuickPick(
+            ['readability', 'performance', 'maintainability', 'security', 'best_practices'],
+            {
+                placeHolder: 'Select refactoring goal',
+                canPickMany: false,
+                title: 'Refactoring Goal'
+            }
+        );
+
+        if (!selectedGoal) {
+            return; // User cancelled
+        }
+
+        goal = selectedGoal;
+
+        statusBar.show(`Refactoring (${goal})...`, true);
+
+        const { code, context } = codeExtractor.extractCode(editor);
+
+        outputChannel.appendLine(`Refactoring ${context.language} code with goal: ${goal}...`);
+
+        const result = await apiClient.refactorCode(code, goal, context);
+
+        outputChannel.appendLine(`Refactoring complete. Confidence: ${(result.confidence_score * 100).toFixed(0)}%`);
+
+        // Check confidence threshold
+        const minConfidence = config.get<number>('minConfidence') || 0.7;
+        if (result.confidence_score < minConfidence) {
+            const proceed = await vscode.window.showWarningMessage(
+                `Low confidence (${(result.confidence_score * 100).toFixed(0)}%). Continue anyway?`,
+                'Yes', 'No'
+            );
+            if (proceed !== 'Yes') {
+                statusBar.show('Refactoring cancelled');
+                return;
+            }
+        }
+
+        // Show diff or apply directly
+        const showDiff = config.get<boolean>('showDiff') !== false;
+
+        if (showDiff) {
+            const action = await diffViewer.showDiff(
+                code,
+                result.refactored_code,
+                result.changes_made,
+                result.explanation
+            );
+
+            if (action === 'apply') {
+                applyRefactoring(editor, result.refactored_code);
+                statusBar.show('Refactoring applied');
+            } else {
+                statusBar.show('Refactoring cancelled');
+            }
+        } else {
+            applyRefactoring(editor, result.refactored_code);
+            statusBar.show('Refactoring applied');
+        }
+
+    } catch (error) {
+        const errorMsg = error instanceof Error ? error.message : 'Unknown error';
+        outputChannel.appendLine(`Error refactoring code: ${errorMsg}`);
+        vscode.window.showErrorMessage(`Refactoring failed: ${errorMsg}`);
+        statusBar.show('Refactoring failed');
+    }
+}
+
+/**
+ * Benchmark refactored code
+ */
+async function benchmarkCode() {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+        vscode.window.showErrorMessage('No active editor');
+        return;
+    }
+
+    vscode.window.showInformationMessage(
+        'Benchmarking requires refactored code. Please refactor first, then use the API directly for benchmarking.'
+    );
+}
+
+/**
+ * Show dashboard (opens web dashboard)
+ */
+async function showDashboard() {
+    const config = vscode.workspace.getConfiguration('beacon');
+    const apiEndpoint = config.get<string>('apiEndpoint') || 'http://localhost:8000';
+
+    // Dashboard runs on port 5173 by default (Vite)
+    const dashboardUrl = apiEndpoint.replace(':8000', ':5173');
+
+    const action = await vscode.window.showInformationMessage(
+        'Open Beacon Dashboard in browser?',
+        'Open', 'Cancel'
+    );
+
+    if (action === 'Open') {
+        vscode.env.openExternal(vscode.Uri.parse(dashboardUrl));
+    }
+}
+
+/**
+ * Show detailed analysis results
+ */
+function showAnalysisDetails(result: any) {
+    const panel = vscode.window.createWebviewPanel(
+        'beaconAnalysis',
+        'Beacon Code Analysis',
+        vscode.ViewColumn.Two,
+        {}
+    );
+
+    panel.webview.html = getAnalysisHtml(result);
+}
+
+/**
+ * Generate HTML for analysis details
+ */
+function getAnalysisHtml(result: any): string {
+    const issuesHtml = result.issues.map((issue: any) => `
+        <li>
+            <strong>${issue.severity}</strong>: ${issue.message}
+            ${issue.line_number ? ` (Line ${issue.line_number})` : ''}
+        </li>
+    `).join('');
+
+    const suggestionsHtml = result.suggestions.map((suggestion: string) => `
+        <li>${suggestion}</li>
+    `).join('');
+
+    return `
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h1 { color: #007acc; }
+        h2 { color: #333; margin-top: 20px; }
+        .metric { margin: 10px 0; }
+        .metric-label { font-weight: bold; }
+        ul { padding-left: 20px; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Code Analysis Results</h1>
+
+    <h2>Complexity Metrics</h2>
+    <div class="metric">
+        <span class="metric-label">Cyclomatic Complexity:</span>
+        ${result.complexity.cyclomatic_complexity}
+    </div>
+    <div class="metric">
+        <span class="metric-label">Cognitive Complexity:</span>
+        ${result.complexity.cognitive_complexity}
+    </div>
+    <div class="metric">
+        <span class="metric-label">Lines of Code:</span>
+        ${result.complexity.lines_of_code}
+    </div>
+    <div class="metric">
+        <span class="metric-label">Maintainability Index:</span>
+        ${result.complexity.maintainability_index.toFixed(1)}
+    </div>
+
+    <h2>Issues Found (${result.issues.length})</h2>
+    <ul>
+        ${issuesHtml || '<li>No issues found</li>'}
+    </ul>
+
+    <h2>Suggestions (${result.suggestions.length})</h2>
+    <ul>
+        ${suggestionsHtml || '<li>No suggestions</li>'}
+    </ul>
+</body>
+</html>
+    `;
+}
+
+/**
+ * Apply refactoring to editor
+ */
+function applyRefactoring(editor: vscode.TextEditor, refactoredCode: string) {
+    editor.edit(editBuilder => {
+        const fullRange = new vscode.Range(
+            editor.document.positionAt(0),
+            editor.document.positionAt(editor.document.getText().length)
+        );
+        editBuilder.replace(fullRange, refactoredCode);
+    });
+
+    vscode.window.showInformationMessage('Refactoring applied successfully!');
+}
+
+/**
+ * Extension deactivation
+ */
+export function deactivate() {
+    outputChannel.appendLine('Beacon Code Assistant deactivated');
+    outputChannel.dispose();
+    statusBar.dispose();
+}

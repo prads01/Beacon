@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(if not exist extension mkdir extension)",
+      "Bash(if not exist backend mkdir backend)",
+      "Bash(if not exist web mkdir web)",
+      "Bash(tree:*)",
+      "Bash(dir \"c:\\Beacon\\backend\\app\\utils\")",
+      "Bash(dir \"c:\\Beacon\\backend\\app\\routers\")",
+      "Bash(python -m pytest:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(timeout 5 python:*)",
+      "Bash(test:*)",
+      "Bash(git check-ignore:*)",
+      "Bash(\"./venv/Scripts/python.exe\" main.py)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "Bash(dir:*)",
+      "Bash(nul)",
+      "Bash(findstr:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run compile:*)",
+      "Bash(taskkill:*)",
+      "Bash(if not exist extension.vscode mkdir extension.vscode)",
+      "Bash(tasklist:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
